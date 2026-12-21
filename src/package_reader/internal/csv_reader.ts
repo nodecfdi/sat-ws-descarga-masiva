@@ -1,8 +1,5 @@
-import { randomUUID } from 'node:crypto';
-import { createReadStream, realpathSync, writeFileSync } from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import * as readline from 'node:readline';
+import { Readable } from 'node:stream';
 
 export type ReadLineInterface = {
   [Symbol.asyncIterator](): AsyncIterableIterator<string>;
@@ -17,16 +14,16 @@ export class CsvReader {
   public constructor(private readonly _iterator: ReadLineInterface) {}
 
   public static createIteratorFromContents(contents: string): ReadLineInterface {
-    const tmpdir = realpathSync(os.tmpdir());
-    const filePath = path.join(tmpdir, `${randomUUID()}.csv`);
-    writeFileSync(filePath, contents);
-
-    const iterator = readline.createInterface({
-      input: createReadStream(filePath),
+    return readline.createInterface({
+      input: Readable.from(CsvReader.chunks(contents)),
       crlfDelay: Number.POSITIVE_INFINITY,
     });
+  }
 
-    return iterator;
+  private static *chunks(contents: string, size = 65_536): Generator<string> {
+    for (let offset = 0; offset < contents.length; offset += size) {
+      yield contents.slice(offset, offset + size);
+    }
   }
 
   public static createFromContents(contents: string): CsvReader {
