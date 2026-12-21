@@ -5,7 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [v2.0.0](https://github.com/nodecfdi/sat-ws-descarga-masiva/compare/v1.0.1...v2.0.0)
+## [v2.0.1](https://github.com/nodecfdi/sat-ws-descarga-masiva/compare/v2.0.0...v2.0.1)
+
+### Commits
+
+- refactor: replace temp file creation with Readable stream in csv reader and bump version to 2.0.1 [`c5208a7`](https://github.com/nodecfdi/sat-ws-descarga-masiva/commit/c5208a7001826b3a3411a4dcff7900ac2cc08c8b)
+
+## [v2.0.0](https://github.com/nodecfdi/sat-ws-descarga-masiva/compare/v1.0.1...v2.0.0) - 2025-06-04
 
 ### Merged
 
@@ -19,9 +25,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Commits
 
+- chore(release): :tada: 2.0.0 [`0a4d062`](https://github.com/nodecfdi/sat-ws-descarga-masiva/commit/0a4d062db3e4f65c1631583c78f7aae63bdaee0c)
 - fix: all tests [`10f69c9`](https://github.com/nodecfdi/sat-ws-descarga-masiva/commit/10f69c94c28524b55d710230e56b2a83b283a5ac)
 - docs: :memo: generate docs [`f8c874a`](https://github.com/nodecfdi/sat-ws-descarga-masiva/commit/f8c874ad1172985ff1c5c50546af02320c6c2079)
-- fix: base deps [`a04e9cd`](https://github.com/nodecfdi/sat-ws-descarga-masiva/commit/a04e9cd81951cc41e2cfbb9a704c098f74142598)
 
 ## [v1.0.1](https://github.com/nodecfdi/sat-ws-descarga-masiva/compare/v1.0.0...v1.0.1) - 2024-06-03
 
